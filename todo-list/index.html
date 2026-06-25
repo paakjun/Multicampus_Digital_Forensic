@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List 관리</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>📋 To-Do List</h1>
+      <p class="today-date" id="todayDate"></p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-view="daily">일간</button>
+      <button class="tab" data-view="weekly">주간</button>
+      <button class="tab" data-view="monthly">월간</button>
+    </nav>
+
+    <!-- 일간 뷰 -->
+    <section id="daily" class="view active">
+      <div class="view-header">
+        <button class="nav-btn" id="dailyPrev">&#8249;</button>
+        <h2 id="dailyTitle"></h2>
+        <button class="nav-btn" id="dailyNext">&#8250;</button>
+      </div>
+      <div class="input-area">
+        <input type="text" id="dailyInput" placeholder="새 할 일 입력..." />
+        <select id="dailyPriority">
+          <option value="normal">보통</option>
+          <option value="high">높음</option>
+          <option value="low">낮음</option>
+        </select>
+        <button id="dailyAdd">추가</button>
+      </div>
+      <ul class="todo-list" id="dailyList"></ul>
+      <div class="summary" id="dailySummary"></div>
+    </section>
+
+    <!-- 주간 뷰 -->
+    <section id="weekly" class="view">
+      <div class="view-header">
+        <button class="nav-btn" id="weeklyPrev">&#8249;</button>
+        <h2 id="weeklyTitle"></h2>
+        <button class="nav-btn" id="weeklyNext">&#8250;</button>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <!-- 월간 뷰 -->
+    <section id="monthly" class="view">
+      <div class="view-header">
+        <button class="nav-btn" id="monthlyPrev">&#8249;</button>
+        <h2 id="monthlyTitle"></h2>
+        <button class="nav-btn" id="monthlyNext">&#8250;</button>
+      </div>
+      <div class="calendar" id="calendar"></div>
+      <div class="month-detail" id="monthDetail">
+        <h3 id="selectedDateTitle"></h3>
+        <div class="input-area">
+          <input type="text" id="monthlyInput" placeholder="선택한 날에 할 일 입력..." />
+          <select id="monthlyPriority">
+            <option value="normal">보통</option>
+            <option value="high">높음</option>
+            <option value="low">낮음</option>
+          </select>
+          <button id="monthlyAdd">추가</button>
+        </div>
+        <ul class="todo-list" id="monthlyList"></ul>
+        <div class="summary" id="monthlySummary"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 할 일 수정 모달 -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h3>할 일 수정</h3>
+      <input type="text" id="editInput" />
+      <select id="editPriority">
+        <option value="normal">보통</option>
+        <option value="high">높음</option>
+        <option value="low">낮음</option>
+      </select>
+      <div class="modal-buttons">
+        <button id="editSave">저장</button>
+        <button id="editCancel" class="btn-secondary">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
